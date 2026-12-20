@@ -1,0 +1,6 @@
+# use Ruff defaults
+target-version = "py314"
+
+[lint]
+
+[format]
