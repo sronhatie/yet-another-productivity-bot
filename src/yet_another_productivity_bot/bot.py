@@ -1,6 +1,6 @@
-import discord
-
 from typing import override
+
+import discord
 
 from yet_another_productivity_bot.database import Database
 
