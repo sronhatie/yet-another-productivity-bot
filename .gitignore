@@ -9,4 +9,10 @@ wheels/
 # Virtual environments
 .venv
 
+# SQLite database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
 .env
