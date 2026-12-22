@@ -66,3 +66,13 @@ BEGIN
     WHERE user_id = OLD.user_id
         AND category_id = OLD.id;
 END;
+
+CREATE TRIGGER IF NOT EXISTS clear_reminders_once_task_is_completed
+AFTER UPDATE OF completed_at ON tasks
+FOR EACH ROW
+WHEN OLD.completed_at IS NULL
+    AND NEW.completed_at IS NOT NULL
+BEGIN
+    DELETE FROM reminders
+    WHERE task_id = NEW.id;
+END;
