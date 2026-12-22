@@ -30,3 +30,10 @@ hmmm i guess it would be good to have like a command like /calendar or something
 
 okays ive decided what to make. itll be in `roadmap.md`
 
+okays so for the schema i need 
+
+- users - stores discord_id and every setting for the user i guess. 
+- tasks - stores tasks and their stuff
+- categories - stores user created categories
+- suggestions - keeps track of previously added suggestions and when. so we dont suggest the same thing twice.
+- reminders - this is if i add the reminders feature, if not oh welp. but imo better to include it now than having to add it in the future
