@@ -10,6 +10,10 @@ CREATE TABLE IF NOT EXISTS users (
     deadline_reminder_offset_minutes INTEGER NOT NULL DEFAULT 1440 -- minutes
 );
 
+CREATE TABLE IF NOT EXISTS categories (
+    
+);
+
 CREATE TABLE IF NOT EXISTS tasks (
     id INTEGER PRIMARY KEY,
     user_id INTEGER NOT NULL,
@@ -28,10 +32,6 @@ CREATE TABLE IF NOT EXISTS tasks (
     
     FOREIGN KEY (category_id) REFERENCES categories(id)
         ON DELETE SET NULL
-);
-
-CREATE TABLE IF NOT EXISTS categories (
-    
 );
 
 CREATE TABLE IF NOT EXISTS suggestions (
