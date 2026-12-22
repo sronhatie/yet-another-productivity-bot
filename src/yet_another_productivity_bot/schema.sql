@@ -33,6 +33,8 @@ CREATE TABLE IF NOT EXISTS tasks (
     completed_at TEXT,
     snoozed_until TEXT,
     is_archived INTEGER NOT NULL DEFAULT 0,
+    last_suggested_on TEXT, -- local date of the most recent suggestion (YYYY-MM-DD)
+    is_current_suggestion INTEGER NOT NULL DEFAULT 0,
 
     FOREIGN KEY (user_id) REFERENCES users(user_id)
         ON DELETE CASCADE,
@@ -41,10 +43,14 @@ CREATE TABLE IF NOT EXISTS tasks (
         ON DELETE SET NULL
 );
 
-CREATE TABLE IF NOT EXISTS suggestions (
-    
-);
-
 CREATE TABLE IF NOT EXISTS reminders (
-    
+    id INTEGER PRIMARY KEY,
+    task_id INTEGER NOT NULL,
+    message TEXT, -- optional message for the reminder
+    remind_at TEXT NOT NULL, -- UTC timestamp
+
+    FOREIGN KEY (task_id) REFERENCES tasks(id)
+        ON DELETE CASCADE,
+
+    UNIQUE (task_id, remind_at)
 );
