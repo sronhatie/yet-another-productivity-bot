@@ -64,6 +64,7 @@ u just see a task and u either complete it or u dont, thats it. no benefits to c
 
 ## general
 
+- [ ] `setup` - guide the user through the initial configuration (make this optional, not manditory. the user should use the bot without setting anything up. plus everything will be managed through settings)
 - [ ] `help` - displays available commands
 - [ ] `about` - display bot information, version and repo link i guess
 - [ ] `feedback` - just link the repo so theyre able to report bugs or suggest features
