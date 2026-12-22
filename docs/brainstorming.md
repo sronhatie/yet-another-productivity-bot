@@ -37,3 +37,7 @@ okays so for the schema i need
 - categories - stores user created categories
 - suggestions - keeps track of previously added suggestions and when. so we dont suggest the same thing twice.
 - reminders - this is if i add the reminders feature, if not oh welp. but imo better to include it now than having to add it in the future
+
+eh ive decided o remove suggestions table and incorporate smething in tasks  
+
+cause like i don t really need to know much apart when it was last suggested to not suggest it again on the same day.

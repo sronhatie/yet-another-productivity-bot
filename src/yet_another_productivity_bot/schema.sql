@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS categories (
     FOREIGN KEY (user_id) REFERENCES users(user_id)
         ON DELETE CASCADE,
 
+    UNIQUE (user_id, id),
     UNIQUE (user_id, name)
 );
 
@@ -39,8 +40,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     FOREIGN KEY (user_id) REFERENCES users(user_id)
         ON DELETE CASCADE,
     
-    FOREIGN KEY (category_id) REFERENCES categories(id)
-        ON DELETE SET NULL
+    FOREIGN KEY (user_id, category_id) REFERENCES categories(user_id, id)
 );
 
 CREATE TABLE IF NOT EXISTS reminders (
@@ -54,3 +54,15 @@ CREATE TABLE IF NOT EXISTS reminders (
 
     UNIQUE (task_id, remind_at)
 );
+
+-- triggers
+
+CREATE TRIGGER IF NOT EXISTS clear_task_category
+BEFORE DELETE ON categories
+FOR EACH ROW
+BEGIN
+    UPDATE tasks
+    SET category_id = NULL
+    WHERE user_id = OLD.user_id
+        AND category_id = OLD.id;
+END;
