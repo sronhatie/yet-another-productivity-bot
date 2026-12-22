@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS users (
-    discord_id INTEGER PRIMARY KEY, -- unique discord ID
+    user_id INTEGER PRIMARY KEY, -- unique discord ID
     is_private INTEGER NOT NULL DEFAULT 1, -- whether responses should be ephemeral in servers
     timezone TEXT NOT NULL DEFAULT 'UTC', -- IANA timezones like Asia/Tokyo
     suggestions_enabled INTEGER NOT NULL DEFAULT 0, -- whether the bot sends you daily task suggestions
@@ -10,8 +10,24 @@ CREATE TABLE IF NOT EXISTS users (
     deadline_reminder_offset_minutes INTEGER NOT NULL DEFAULT 1440 -- minutes
 );
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT,
+    difficulty INTEGER,
+    category_id INTEGER,
+    due_at TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at TEXT,
+    snoozed_until TEXT,
+    is_archived INTEGER NOT NULL DEFAULT 0,
+
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE CASCADE,
     
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+        ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS categories (
