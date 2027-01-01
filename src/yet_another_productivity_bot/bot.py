@@ -4,6 +4,7 @@ from typing import override
 import discord
 from discord import app_commands
 
+from yet_another_productivity_bot.commands.general.ping import ping
 from yet_another_productivity_bot.commands.general.sync import sync
 from yet_another_productivity_bot.database import Database
 
@@ -19,6 +20,7 @@ class YAPB(discord.Client):
     @override
     async def setup_hook(self):
         await self.database.connect()
+        self.tree.add_command(ping)
 
     async def on_ready(self):
         print(f"logged in as {self.user}")
